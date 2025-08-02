@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olang' Tevin Obondo | Portfolio</title>
+    <!-- Use Tailwind CSS for a modern, responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom scroll behavior and font */
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', sans-serif;
+        }
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: none; /* Initially hidden */
+            z-index: 100;
+        }
+        .skill-card {
+            /* Updated border color to match the new palette */
+            @apply bg-white p-6 rounded-lg shadow-lg flex flex-col justify-between transition-transform duration-300 hover:scale-[1.02] border-t-4 border-purple-600;
+        }
+        .progress-bar {
+            @apply h-2.5 rounded-full;
+            transition: width 1s ease-in-out, background-color 0.5s ease;
+        }
+        /* Style for the message box */
+        #message-box {
+            min-height: 20px; /* Ensure space is reserved for the message */
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-gray-800">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white shadow-lg backdrop-blur-md bg-opacity-80">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Updated text color to a professional purple -->
+            <a href="#home" class="text-2xl font-bold text-purple-600 transition-colors duration-300 hover:text-purple-800">Tevin O.</a>
+            <div class="md:flex space-x-6 hidden">
+                <a href="#about" class="text-gray-600 hover:text-purple-600 transition-colors duration-300">About</a>
+                <a href="#skills" class="text-gray-600 hover:text-purple-600 transition-colors duration-300">Skills</a>
+                <a href="#experience" class="text-gray-600 hover:text-purple-600 transition-colors duration-300">Experience</a>
+                <a href="#projects" class="text-gray-600 hover:text-purple-600 transition-colors duration-300">Projects</a>
+                <a href="#certifications" class="text-gray-600 hover:text-purple-600 transition-colors duration-300">Certifications</a>
+                <a href="#contact" class="text-gray-600 hover:text-purple-600 transition-colors duration-300">Contact</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="menu-button" class="md:hidden text-gray-600 hover:text-purple-600 focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-2 shadow-inner">
+            <a href="#about" class="block px-4 py-2 text-gray-600 hover:bg-gray-100 transition-colors duration-300">About</a>
+            <a href="#skills" class="block px-4 py-2 text-gray-600 hover:bg-gray-100 transition-colors duration-300">Skills</a>
+            <a href="#experience" class="block px-4 py-2 text-gray-600 hover:bg-gray-100 transition-colors duration-300">Experience</a>
+            <a href="#projects" class="block px-4 py-2 text-gray-600 hover:bg-gray-100 transition-colors duration-300">Projects</a>
+            <a href="#certifications" class="block px-4 py-2 text-gray-600 hover:bg-gray-100 transition-colors duration-300">Certifications</a>
+            <a href="#contact" class="block px-4 py-2 text-gray-600 hover:bg-gray-100 transition-colors duration-300">Contact</a>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-8">
+        
+        <!-- Home/Hero Section -->
+        <section id="home" class="flex flex-col md:flex-row items-center justify-center min-h-[80vh] text-center md:text-left gap-10 py-16">
+            <div class="md:w-1/2">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-4">Hi, I'm <span class="text-purple-600">Olang' Tevin Obondo</span></h1>
+                <p class="text-lg md:text-2xl text-gray-600 mb-6 font-medium">A passionate Applied Statistics graduate with a focus on IT.</p>
+                <p class="text-gray-500 max-w-xl mx-auto md:mx-0">
+                    I develop highly competent and technology-conscious solutions in Corporate Planning, Monitoring, and Evaluation. I'm dedicated to leveraging data to drive positive socio-economic change.
+                </p>
+                <div class="mt-8 flex gap-4 justify-center md:justify-start">
+                    <!-- Updated button colors to a professional purple -->
+                    <a href="#contact" class="px-6 py-3 bg-purple-600 text-white font-bold rounded-lg shadow-md hover:bg-purple-700 transition-all duration-300">
+                        Get In Touch
+                    </a>
+                    <a href="#projects" class="px-6 py-3 bg-white text-purple-600 font-bold border border-purple-600 rounded-lg shadow-md hover:bg-purple-50 transition-all duration-300">
+                        View Projects
+                    </a>
+                </div>
+            </div>
+            <!-- Placeholder for an image - replace with your own photo -->
+            <div class="md:w-1/2 flex justify-center">
+                <div class="w-64 h-64 md:w-80 md:h-80 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden shadow-xl">
+                    <!-- You can replace this placeholder with an actual image. -->
+                    <img src="3.jpg" alt="Olang' Tevin Obondo" class="w-full h-full object-cover" height="2000px">
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-16">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">About Me</h2>
+            <div class="flex flex-col lg:flex-row items-center gap-10">
+                <div class="lg:w-1/2 space-y-4 text-lg text-gray-600">
+                    <p>
+                        My career objective is to build a highly competent and technology-conscious career in Corporate Planning, Monitoring and Evaluation. My ultimate goal is to enable leadership, teamwork, and excellence in an organization that values high standards and contributes to positive change.
+                    </p>
+                    <p>
+                        I am a recent graduate with a Bachelor of Science in Applied Statistics with IT from Maseno University. My academic background, combined with practical experience from internships and attachments, has equipped me with strong analytical and problem-solving skills.
+                    </p>
+                    <p>
+                        I have a proven track record in data collection, cleaning, analysis, and visualization. I am proficient in statistical software and have experience in developing dashboards to translate complex data into actionable insights.
+                    </p>
+                </div>
+                <div class="lg:w-1/2 grid grid-cols-2 gap-8 p-6 bg-white rounded-lg shadow-lg">
+                    <div>
+                        <!-- Updated text color for headings -->
+                        <h3 class="text-xl font-bold text-purple-600 mb-2">Personal Details</h3>
+                        <p><span class="font-semibold">Name:</span> Olang' Tevin Obondo</p>
+                        <p><span class="font-semibold">Date of Birth:</span> 20th September 2002</p>
+                        <p><span class="font-semibold">Marital Status:</span> Single</p>
+                    </div>
+                    <div>
+                        <!-- Updated text color for headings -->
+                        <h3 class="text-xl font-bold text-purple-600 mb-2">Contact</h3>
+                        <p><span class="font-semibold">Phone:</span> 0710259361</p>
+                        <p><span class="font-semibold">Email:</span> obondotevin1@gmail.com</p>
+                        <p><span class="font-semibold">Location:</span> Nairobi, Kenya</p>
+                    </div>
+                    <div class="col-span-2">
+                        <!-- Updated text color for headings -->
+                        <h3 class="text-xl font-bold text-purple-600 mb-2">Education</h3>
+                        <p class="font-semibold">Maseno University</p>
+                        <p>2021-2025: Bachelor of Science in Applied Statistics with IT</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section with Horizontal Bars -->
+        <section id="skills" class="py-16 bg-white">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">My Skills</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Data & Analytics Skills -->
+                <div class="skill-card">
+                    <div class="flex items-center gap-4 mb-4">
+                        <i class="fas fa-chart-line text-3xl text-purple-600"></i>
+                        <h3 class="text-xl font-semibold">Data & Analytics</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between items-center mb-1 text-gray-600">
+                                <span>Statistical Analysis & Modeling</span>
+                                <span>90%</span>
+                            </div>
+                            <!-- Updated background color of the progress bar track -->
+                            <div class="w-full bg-purple-50 rounded-full h-3">
+                                <div class="progress-bar w-[90%] bg-emerald-500"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1 text-gray-600">
+                                <span>Data Visualization (Power BI, Tableau)</span>
+                                <span>85%</span>
+                            </div>
+                            <!-- Updated background color of the progress bar track -->
+                            <div class="w-full bg-purple-50 rounded-full h-3">
+                                <div class="progress-bar w-[85%] bg-emerald-500"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1 text-gray-600">
+                                <span>Data Cleaning & Preprocessing</span>
+                                <span>90%</span>
+                            </div>
+                            <!-- Updated background color of the progress bar track -->
+                            <div class="w-full bg-purple-50 rounded-full h-3">
+                                <div class="progress-bar w-[90%] bg-emerald-500"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Programming Languages -->
+                <div class="skill-card">
+                    <div class="flex items-center gap-4 mb-4">
+                        <i class="fas fa-code text-3xl text-purple-600"></i>
+                        <h3 class="text-xl font-semibold">Programming</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between items-center mb-1 text-gray-600">
+                                <span>Python (Pandas, NumPy)</span>
+                                <span>80%</span>
+                            </div>
+                            <!-- Updated background color of the progress bar track -->
+                            <div class="w-full bg-purple-50 rounded-full h-3">
+                                <div class="progress-bar w-[80%] bg-amber-500"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1 text-gray-600">
+                                <span>R Programming</span>
+                                <span>75%</span>
+                            </div>
+                            <!-- Updated background color of the progress bar track -->
+                            <div class="w-full bg-purple-50 rounded-full h-3">
+                                <div class="progress-bar w-[75%] bg-amber-500"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1 text-gray-600">
+                                <span>SQL (Structured Query Language)</span>
+                                <span>85%</span>
+                            </div>
+                            <!-- Updated background color of the progress bar track -->
+                            <div class="w-full bg-purple-50 rounded-full h-3">
+                                <div class="progress-bar w-[85%] bg-emerald-500"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- IT & Software Skills -->
+                <div class="skill-card">
+                    <div class="flex items-center gap-4 mb-4">
+                        <i class="fas fa-laptop-code text-3xl text-purple-600"></i>
+                        <h3 class="text-xl font-semibold">IT & Software</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between items-center mb-1 text-gray-600">
+                                <span>MS Office Suite (Advanced Excel)</span>
+                                <span>95%</span>
+                            </div>
+                            <!-- Updated background color of the progress bar track -->
+                            <div class="w-full bg-purple-50 rounded-full h-3">
+                                <div class="progress-bar w-[95%] bg-emerald-500"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1 text-gray-600">
+                                <span>Web Development (HTML, CSS)</span>
+                                <span>70%</span>
+                            </div>
+                            <!-- Updated background color of the progress bar track -->
+                            <div class="w-full bg-purple-50 rounded-full h-3">
+                                <div class="progress-bar w-[70%] bg-amber-500"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1 text-gray-600">
+                                <span>Database Management</span>
+                                <span>80%</span>
+                            </div>
+                            <!-- Updated background color of the progress bar track -->
+                            <div class="w-full bg-purple-50 rounded-full h-3">
+                                <div class="progress-bar w-[80%] bg-amber-500"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Soft Skills -->
+                <div class="skill-card">
+                    <div class="flex items-center gap-4 mb-4">
+                        <i class="fas fa-users-cog text-3xl text-purple-600"></i>
+                        <h3 class="text-xl font-semibold">Soft Skills</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between items-center mb-1 text-gray-600">
+                                <span>Superior Analytical Thinking</span>
+                                <span>90%</span>
+                            </div>
+                            <!-- Updated background color of the progress bar track -->
+                            <div class="w-full bg-purple-50 rounded-full h-3">
+                                <div class="progress-bar w-[90%] bg-emerald-500"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1 text-gray-600">
+                                <span>Teamwork & Leadership</span>
+                                <span>90%</span>
+                            </div>
+                            <!-- Updated background color of the progress bar track -->
+                            <div class="w-full bg-purple-50 rounded-full h-3">
+                                <div class="progress-bar w-[90%] bg-emerald-500"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1 text-gray-600">
+                                <span>Communication & Presentation</span>
+                                <span>85%</span>
+                            </div>
+                            <!-- Updated background color of the progress bar track -->
+                            <div class="w-full bg-purple-50 rounded-full h-3">
+                                <div class="progress-bar w-[85%] bg-emerald-500"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-16">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Experience</h2>
+            <div class="space-y-10">
+                <!-- Judiciary Experience -->
+                <div class="bg-white p-8 rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02]">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                        <h3 class="text-2xl font-bold text-gray-900">Field Attachment</h3>
+                        <span class="text-lg text-gray-500 font-medium">The Judiciary, DPOP</span>
+                    </div>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Assisted in the planning and coordination of the Judiciary’s Performance Management System, contributing to improved organizational efficiency.</li>
+                        <li>Conducted comprehensive data collection, cleaning, and analysis to provide actionable insights for policy decisions and enhancing justice delivery.</li>
+                        <li>Evaluated performance assessments and provided data-backed recommendations, which led to a more effective performance monitoring framework.</li>
+                        <li>Managed and monitored key performance metrics and conducted Court User Satisfaction Surveys to gauge public perception and service quality.</li>
+                    </ul>
+                </div>
+                <!-- Spearhead Technologies Internship -->
+                <div class="bg-white p-8 rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02]">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                        <h3 class="text-2xl font-bold text-gray-900">Internship Project</h3>
+                        <span class="text-lg text-gray-500 font-medium">Spearhead Technologies Limited (IOT)</span>
+                    </div>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Examined and assessed raw IoT sensor data for quality and completeness, ensuring high integrity for subsequent analysis.</li>
+                        <li>Identified key patterns, anomalies, and trends using statistical techniques to optimize data processing and system performance.</li>
+                        <li>Developed and presented dynamic dashboards and reports using Power BI and Tableau, translating complex IoT data into clear, visual insights for stakeholders.</li>
+                        <li>Translated business needs from various departments into data-driven insights, supporting strategic decision-making within the company.</li>
+                    </ul>
+                </div>
+                <!-- Other Experiences -->
+                   <div class="bg-white p-8 rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02]">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                        <h3 class="text-2xl font-bold text-gray-900">Other Experiences</h3>
+                    </div>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>
+                            <span class="font-semibold">Counting Clerk, IEBC:</span> Sorted and accurately counted ballots during elections, ensuring transparency and neutrality in a high-pressure environment.
+                        </li>
+                        <li>
+                            <span class="font-semibold">PSV Conductor:</span> Developed strong communication and interpersonal skills, and managed passenger coordination and safety, showcasing adaptability and reliability.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Projects Section -->
+        <section id="projects" class="py-16 bg-white">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Projects</h2>
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1: Financial Analysis Dashboard -->
+                <div class="bg-gray-100 p-6 rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02] border-t-4 border-purple-600">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Financial Analysis Dashboard</h3>
+                    <p class="text-gray-600 mb-4">
+                        Developed a comprehensive dashboard to analyze sales data, track financial performance, and identify key business trends. Utilized Power BI to create interactive visualizations that enabled stakeholders to make informed decisions.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-sm text-white">
+                        <span class="bg-purple-500 px-3 py-1 rounded-full">Power BI</span>
+                        <span class="bg-emerald-500 px-3 py-1 rounded-full">MS Excel</span>
+                        <span class="bg-amber-500 px-3 py-1 rounded-full">Data Analysis</span>
+                    </div>
+                </div>
+                <!-- Project Card 2: Customer Churn Prediction Model -->
+                <div class="bg-gray-100 p-6 rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02] border-t-4 border-purple-600">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Customer Churn Prediction</h3>
+                    <p class="text-gray-600 mb-4">
+                        Built a predictive model using Python's scikit-learn library to forecast customer churn. The model helped identify at-risk customers, allowing the business to proactively implement retention strategies.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-sm text-white">
+                        <span class="bg-purple-500 px-3 py-1 rounded-full">Python</span>
+                        <span class="bg-emerald-500 px-3 py-1 rounded-full">Scikit-learn</span>
+                        <span class="bg-amber-500 px-3 py-1 rounded-full">Pandas</span>
+                        <span class="bg-purple-500 px-3 py-1 rounded-full">Data Science</span>
+                    </div>
+                </div>
+                   <!-- Project Card 3: Social Media Sentiment Analysis -->
+                <div class="bg-gray-100 p-6 rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02] border-t-4 border-purple-600">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Social Media Sentiment Analysis</h3>
+                    <p class="text-gray-600 mb-4">
+                        Conducted a sentiment analysis of social media data using R. The project involved data collection, text cleaning, and creating visualizations to understand public opinion on a product launch.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-sm text-white">
+                        <span class="bg-purple-500 px-3 py-1 rounded-full">R Programming</span>
+                        <span class="bg-emerald-500 px-3 py-1 rounded-full">Text Mining</span>
+                        <span class="bg-amber-500 px-3 py-1 rounded-full">Data Visualization</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="py-16">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Certifications & Achievements</h2>
+            <div class="max-w-2xl mx-auto space-y-6 text-gray-600">
+                <div class="bg-white p-6 rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02] flex items-center gap-4">
+                    <!-- Updated icon color -->
+                    <i class="fas fa-certificate text-3xl text-purple-600"></i>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-900">Data Analytics Professional Certificate</h3>
+                        <p>Issued by Google (Coursera)</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02] flex items-center gap-4">
+                    <!-- Updated icon color -->
+                    <i class="fas fa-code-branch text-3xl text-purple-600"></i>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-900">SQL for Data Science</h3>
+                        <p>Issued by IBM (Coursera)</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02] flex items-center gap-4">
+                    <!-- Updated icon color -->
+                    <i class="fas fa-medal text-3xl text-purple-600"></i>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-900">Statistical Analysis in R</h3>
+                        <p>Issued by Johns Hopkins University (Coursera)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Get In Touch</h2>
+            <div class="max-w-xl mx-auto bg-white p-8 rounded-lg shadow-lg text-center">
+                <p class="text-lg text-gray-600 mb-6">
+                    I'm currently seeking opportunities in data analysis, corporate planning, and monitoring & evaluation. Please fill out the form below to get in touch.
+                </p>
+                <form id="contact-form" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" id="name" name="name" placeholder="Your Name" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500" required>
+                        <input type="email" id="email" name="email" placeholder="Your Email" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500" required>
+                    </div>
+                    <div>
+                        <textarea id="message" name="message" placeholder="Your Message" rows="5" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full px-6 py-3 bg-purple-600 text-white font-bold rounded-lg shadow-md hover:bg-purple-700 transition-all duration-300">
+                        Send Message
+                    </button>
+                    <!-- Message Box for success/error messages -->
+                    <div id="message-box" class="mt-4 text-sm font-semibold"></div>
+                </form>
+                
+                <div class="mt-8 flex justify-center gap-6">
+                    <!-- Updated icon hover colors -->
+                    <a href="#" class="text-gray-500 hover:text-purple-600 transition-colors duration-300">
+                        <i class="fab fa-linkedin-in text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-purple-600 transition-colors duration-300">
+                        <i class="fab fa-github text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-purple-600 transition-colors duration-300">
+                        <i class="fab fa-twitter text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-8 text-gray-500">
+            <p>&copy; <span id="current-year"></span> Olang' Tevin Obondo. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top-btn" class="scroll-to-top p-4 bg-purple-600 text-white rounded-full shadow-lg transition-all duration-300 hover:bg-purple-700">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // JavaScript for mobile menu toggle
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // JavaScript for scroll-to-top button functionality
+        const scrollToTopBtn = document.getElementById('scroll-to-top-btn');
+        const rootElement = document.documentElement;
+
+        function handleScroll() {
+            if (rootElement.scrollTop > 300) {
+                scrollToTopBtn.style.display = 'block';
+            } else {
+                scrollToTopBtn.style.display = 'none';
+            }
+        }
+
+        scrollToTopBtn.addEventListener('click', () => {
+            rootElement.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        document.addEventListener('scroll', handleScroll);
+
+        // Set the current year in the footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // JavaScript for form submission
+        const contactForm = document.getElementById('contact-form');
+        const messageBox = document.getElementById('message-box');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault(); // Prevent the default form submission
+
+            const formData = new FormData(contactForm);
+            const data = Object.fromEntries(formData.entries());
+
+            // Display a sending message
+            messageBox.textContent = "Sending message...";
+            messageBox.classList.remove('text-green-600', 'text-red-600');
+            messageBox.classList.add('text-gray-500');
+
+            try {
+                // IMPORTANT: Replace 'https://your-backend-endpoint.com/api/contact' with your actual backend endpoint.
+                // This could be a serverless function from Netlify, Vercel, or a custom API.
+                // The current URL is a placeholder and will not work.
+                const response = await fetch('https://your-backend-endpoint.com/api/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                });
+
+                if (response.ok) {
+                    messageBox.textContent = "Message sent successfully! I'll get back to you shortly.";
+                    messageBox.classList.remove('text-gray-500');
+                    messageBox.classList.add('text-green-600');
+                    contactForm.reset(); // Clear the form fields on success
+                } else {
+                    // Handle non-successful responses (e.g., a server-side error)
+                    messageBox.textContent = "Failed to send message. Please try again or contact me directly.";
+                    messageBox.classList.remove('text-gray-500');
+                    messageBox.classList.add('text-red-600');
+                }
+            } catch (error) {
+                // Handle network errors (e.g., user is offline)
+                console.error('Error:', error);
+                messageBox.textContent = "An error occurred. Please check your internet connection and try again.";
+                messageBox.classList.remove('text-gray-500');
+                messageBox.classList.add('text-red-600');
+            }
+        });
+    </script>
+</body>
+</html>
